@@ -49,14 +49,3 @@ in that column as `(col, row, value)`. This also keeps the result sorted. It sca
 3. One pass: drop every term straight into its final slot.
 
 No repeated scanning → O(cols + terms).
-
-## Likely viva questions
-1. **Why a sparse matrix?** Saves memory and time when most elements are zero.
-2. **When is it NOT useful?** When the matrix is dense: 3 numbers per term can exceed the normal size. (`memory_report` shows this.)
-3. **Why must terms be sorted?** The merge in addition and the output order of transpose rely on it.
-4. **Why do you not store zeros after adding?** e.g. 5 + (-5) = 0, so that entry is removed.
-5. **Why is fast transpose faster?** It avoids scanning all terms once per column; it uses counting and positions.
-6. **What data structure is used?** A list (dynamic array) of Term objects.
-7. **Can you add matrices of different sizes?** No. The program rejects it.
-8. **Time complexity of `add_term`?** O(n) for finding the position and inserting.
-9. **Why start with simple transpose?** It is easy to understand and shows why the fast version is an improvement.
