@@ -18,15 +18,14 @@ this program stores **only the non-zero values** (a *sparse matrix*) and perform
 ## How to run
 ```
 python sparse_matrix_processor.py
-```
-Quick demo: choose **3** (load sample), then **4, 5, 6, 7, 8, 9**.
+```*.
 
 ## Code structure (only 2 classes + small helpers)
 - `Term` – one non-zero element: row, col, value.
 - `SparseMatrix` – holds rows, cols and the sorted list of `Term`s. Has `add_term`, `add`, `transpose_simple`, `transpose_fast`, `show`, `memory_report`.
 - `main()` – the menu loop.
 
-## Explaining the logic (say it like this)
+## Explaining the logic 
 
 **Sparse matrix.** A 6×6 matrix has 36 cells but maybe only 6 are non-zero. We store each non-zero as
 `(row, col, value)`. Terms are always kept in *row-major order* (sorted by row, then column).
